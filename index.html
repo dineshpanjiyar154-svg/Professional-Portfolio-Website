@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Dinesh — Digital Marketing by Dinesh Panjiyar</title>
+<meta name="claude:search" content="A one-page website for a digital marketing agency, in a clean white, black and red theme matching its digital dinesh logo. Visitors read about the founder, eight services including website design and hosting, and 12 marketing tools they can filter by category, see a four-step process, and fill in an animated contact form that prepares a message to send by WhatsApp or email. Similar to an agency landing page or portfolio site.">
+<meta name="description" content="Digital Dinesh — digital marketing agency founded by Dinesh Panjiyar. SEO, social media, paid ads, content and analytics that grow your business.">
+<style>
+:root{
+  --bg:#ffffff; --bg2:#f5f5f6; --card:#ffffff; --line:#e5e5e8;
+  --text:#111114; --muted:#5d6068; --brand:#e10600; --brand2:#b30000; --ink:#111114;
+  --grad:linear-gradient(135deg,#ff2a1f 0%,#c00000 100%);
+  --grad-text:linear-gradient(90deg,#111114 0%,#e10600 75%);
+  --radius:18px; --shadow:0 20px 45px -22px rgba(17,17,20,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:"Segoe UI",Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.container{width:min(1180px,92%);margin:auto}
+section{padding:100px 0;position:relative}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);background:rgba(225,6,0,.07);border:1px solid rgba(225,6,0,.25);padding:6px 14px;border-radius:99px;margin-bottom:16px}
+h1,h2,h3{line-height:1.15;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:14px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:680px}
+.center{text-align:center}.center .lead{margin:auto}
+.grad-text{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:99px;font-weight:700;transition:.3s;cursor:pointer;border:0;font-size:1rem}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 28px -10px rgba(225,6,0,.55)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 36px -10px rgba(225,6,0,.7)}
+.btn-ghost{border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+
+/* NAV */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(255,255,255,.97);transition:box-shadow .3s}
+header.scrolled{backdrop-filter:blur(14px);box-shadow:0 10px 30px -20px rgba(17,17,20,.45)}
+.topbar{background:var(--ink);color:#d9d9de;font-size:.82rem;height:38px;overflow:hidden;transition:height .35s,opacity .3s;border-bottom:2px solid var(--brand)}
+.topbar .container{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.topbar span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.topbar .tb-l{display:flex;gap:26px}.topbar b{color:#fff;font-weight:600}
+.topbar i{font-style:normal;color:var(--brand)}
+header.scrolled .topbar{height:0;opacity:0;border-bottom-width:0}
+.nav{display:flex;align-items:center;justify-content:space-between;height:82px;gap:24px;transition:height .35s}
+header.scrolled .nav{height:68px}
+.logo{display:flex;align-items:center;flex:none}
+.logo img{height:50px;width:auto;transition:height .35s,transform .3s}
+header.scrolled .logo img{height:42px}
+.logo:hover img{transform:scale(1.03)}
+.nav .logo img{transform-origin:left center;animation:logoBreathe 4.5s ease-in-out infinite}
+@keyframes logoBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.nav ul{display:flex;gap:4px;list-style:none;background:var(--bg2);border:1px solid var(--line);padding:5px;border-radius:99px}
+.nav ul a{display:block;color:#3c3e45;font-weight:600;font-size:.93rem;padding:9px 18px;border-radius:99px;transition:color .2s,background .25s}
+.nav ul a:hover{color:var(--brand);background:#fff}
+.nav ul a.active{color:#fff;background:var(--ink);box-shadow:0 6px 14px -8px rgba(17,17,20,.6)}
+.nav .btn{padding:12px 22px;font-size:.95rem}
+.nav .btn span{display:inline-block;transition:transform .25s}.nav .btn:hover span{transform:translateX(4px)}
+.progress{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--ink),var(--brand) 60%,#ff5a4f);transition:width .1s linear}
+.burger{display:none;background:var(--ink);border:0;color:#fff;font-size:1.3rem;width:44px;height:44px;border-radius:12px;cursor:pointer}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:150px;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.14;z-index:-1;animation:float 12s ease-in-out infinite}
+.b1{width:480px;height:480px;background:#e10600;top:-120px;left:-120px}
+.b2{width:420px;height:420px;background:#ff6b5e;bottom:-140px;right:-80px;animation-delay:-6s}
+@keyframes float{50%{transform:translate(40px,30px) scale(1.08)}}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.2rem);margin-bottom:22px}
+.typed{color:var(--brand);border-right:3px solid var(--brand);padding-right:4px;animation:blink .8s step-end infinite}
+@keyframes blink{50%{border-color:transparent}}
+.hero p{font-size:1.15rem;color:var(--muted);margin-bottom:34px;max-width:560px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-trust{display:flex;gap:28px;margin-top:44px;flex-wrap:wrap}
+.hero-trust div strong{display:block;font-size:1.9rem;font-weight:800}
+.hero-trust div span{color:var(--muted);font-size:.88rem}
+.hero-visual{position:relative}
+.dash{background:linear-gradient(160deg,#1d1d22,#0f0f12);color:#fff;border:1px solid #26262c;border-radius:24px;padding:26px;box-shadow:0 30px 60px -28px rgba(17,17,20,.55)}
+.dash-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.dash-head b{font-size:1rem}.dash-head span{font-size:.78rem;color:#ff5a4f;background:rgba(225,6,0,.16);padding:4px 10px;border-radius:99px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:10px}
+.bars i{flex:1;border-radius:8px 8px 3px 3px;background:var(--grad);height:0;transition:height 1.4s cubic-bezier(.2,.8,.2,1)}
+.dash-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.dash-foot div{background:rgba(255,255,255,.05);border-radius:12px;padding:12px}
+.dash-foot small{color:#9a9aa3;font-size:.72rem}.dash-foot b{display:block;font-size:1.15rem}
+.up{color:#3ee59a;font-size:.75rem}
+.float-card{position:absolute;background:#fff;color:#111;border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center;font-size:.85rem;font-weight:600;animation:bob 5s ease-in-out infinite}
+.float-card .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:1.1rem}
+.fc1{top:-24px;right:-10px}.fc2{bottom:-26px;left:-24px;animation-delay:-2.5s}
+.float-card small{display:block;color:#666;font-weight:500;font-size:.72rem}
+@keyframes bob{50%{transform:translateY(-12px)}}
+
+/* MARQUEE */
+.marquee{border-block:1px solid #000;background:var(--ink);padding:22px 0;overflow:hidden}
+.track{display:flex;gap:60px;width:max-content;animation:scroll 32s linear infinite}
+.track span{font-weight:700;color:#f2f2f3;font-size:1.05rem;white-space:nowrap;display:flex;align-items:center;gap:60px}
+.track span::after{content:"✦";color:var(--brand)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.founder{position:relative;border-radius:28px;background:var(--grad-text);padding:3px}
+.founder-in{background:var(--bg2);border-radius:26px;padding:40px;text-align:center}
+/* founder photo: pops out of the circle on hover */
+.pop{--d:240px;position:relative;width:var(--d);height:var(--d);margin:0 auto 26px;cursor:pointer;outline:0;z-index:2}
+.pop-ring{position:absolute;inset:0;border-radius:50%;background:var(--grad);padding:4px;box-shadow:0 0 0 10px rgba(225,6,0,.1),0 0 0 22px rgba(17,17,20,.05);transition:box-shadow .5s,transform .5s}
+.pop-ring::after{content:"";position:absolute;inset:4px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#3a3a42,#1a1a1f 70%,#0e0e11)}
+.pop-fig{position:absolute;left:50%;bottom:0;width:calc(var(--d) + 200px);height:calc(var(--d) + 180px);transform:translateX(-50%);pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) top/calc(var(--d) - 8px) calc(100% - var(--d)/2) no-repeat,radial-gradient(circle calc(var(--d)/2 - 4px) at 50% calc(100% - var(--d)/2),#000 99%,#0000 100%);
+  mask:linear-gradient(#000 0 0) top/calc(var(--d) - 8px) calc(100% - var(--d)/2) no-repeat,radial-gradient(circle calc(var(--d)/2 - 4px) at 50% calc(100% - var(--d)/2),#000 99%,#0000 100%)}
+.pop-fig img{position:absolute;left:50%;bottom:0;width:calc(var(--d) * .92);height:auto;transform:translateX(-50%) scale(1);transform-origin:50% 100%;transition:transform .55s cubic-bezier(.34,1.45,.5,1),filter .55s;filter:drop-shadow(0 0 0 rgba(0,0,0,0))}
+.pop:hover .pop-fig img,.pop:focus-visible .pop-fig img{transform:translateX(-50%) scale(1.45);filter:drop-shadow(0 18px 28px rgba(0,0,0,.45))}
+.pop:hover .pop-ring,.pop:focus-visible .pop-ring{box-shadow:0 0 0 12px rgba(225,6,0,.2),0 0 0 28px rgba(225,6,0,.08),0 0 60px rgba(225,6,0,.35)}
+.founder,.founder-in{overflow:visible}
+.founder h3{font-size:1.6rem}.founder p{color:var(--muted)}
+.socials{display:flex;justify-content:center;gap:12px;margin-top:20px}
+.socials a{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem;transition:.25s}
+.socials a:hover{background:var(--brand);border-color:transparent;color:#fff}
+.about-points{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.about-points div{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.about-points b{display:block}.about-points small{color:var(--muted)}
+.chk{flex:none;width:28px;height:28px;border-radius:8px;background:rgba(225,6,0,.1);color:var(--brand);display:grid;place-items:center;font-weight:800}
+
+/* SERVICES */
+.services{background:var(--bg2)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:.35s;position:relative;overflow:hidden}
+.svc::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:.35s;z-index:0}
+.svc>*{position:relative;z-index:1}
+.svc:hover{transform:translateY(-8px);border-color:transparent;box-shadow:var(--shadow)}
+.svc:hover::before{transform:scaleX(1)}
+.svc .ico{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:1.7rem;margin-bottom:20px;background:rgba(225,6,0,.08)}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.svc h3{font-size:1.25rem;margin-bottom:10px}.svc p{color:var(--muted);font-size:.96rem}
+
+/* TOOLS */
+.tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:40px 0 44px}
+.tab{padding:10px 20px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--muted);font-weight:600;cursor:pointer;transition:.25s;font-size:.92rem}
+.tab:hover{color:var(--text);border-color:var(--ink)}
+.tab.on{background:var(--ink);color:#fff;border-color:transparent}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.35s;display:flex;flex-direction:column}
+.tool.hide{display:none}
+.tool:hover{border-color:var(--brand);transform:translateY(-5px);box-shadow:var(--shadow)}
+.tool-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.tlogo{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:1.05rem;flex:none}
+.tool h3{font-size:1.12rem}.tool .cat{font-size:.74rem;color:var(--brand);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.tool p{color:var(--muted);font-size:.93rem;margin-bottom:14px}
+.tool ul{list-style:none;display:grid;gap:6px;margin-bottom:16px}
+.tool li{font-size:.88rem;padding-left:22px;position:relative}
+.tool li::before{content:"→";position:absolute;left:0;color:var(--brand)}
+.use{margin-top:auto;font-size:.84rem;background:rgba(225,6,0,.05);border-left:3px solid var(--brand);padding:10px 12px;border-radius:0 10px 10px 0;color:#34343a}
+.use b{color:var(--ink)}
+
+/* PROCESS */
+.process{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px;position:relative}
+.steps::before{content:"";position:absolute;top:34px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,var(--ink),var(--brand));opacity:.5}
+.step{text-align:center;padding:0 10px;position:relative}
+.step .num{width:68px;height:68px;margin:0 auto 20px;border-radius:50%;background:var(--bg);border:2px solid var(--brand);display:grid;place-items:center;font-size:1.4rem;font-weight:800;transition:.3s}
+.step:hover .num{background:var(--grad);border-color:transparent;color:#fff;transform:scale(1.1)}
+.step h3{font-size:1.1rem;margin-bottom:8px}.step p{color:var(--muted);font-size:.92rem}
+
+/* CTA + CONTACT */
+.cta-band{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:40px 48px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.cta-band::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:rgba(225,6,0,.14);filter:blur(70px);right:-60px;top:-140px;pointer-events:none}
+@property --orb{syntax:'<angle>';inherits:false;initial-value:0deg}
+.cta-band::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--orb),transparent 0 62%,rgba(225,6,0,.15) 72%,#ff5a4f 84%,#e10600 88%,transparent 90%,transparent 0 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:orbit 6s linear infinite;pointer-events:none;z-index:1}
+@keyframes orbit{to{--orb:360deg}}
+.cta-band h2{font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:700;margin:0;max-width:none;position:relative;z-index:1}
+.cta-band .btn{position:relative;z-index:1;padding:12px 24px;font-size:.95rem}
+/* CONTACT */
+.contact{background:radial-gradient(900px 400px at 85% 0%,rgba(225,6,0,.06),transparent 70%),var(--bg)}
+.cwrap{--gap:64px;display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--gap);margin-top:56px;position:relative}
+.cwrap>.cpanel,.cwrap>.cformbox{border-radius:28px;box-shadow:0 40px 80px -40px rgba(17,17,20,.35)}
+.cwrap>.cformbox{background:#fff;border:1px solid var(--line)}
+.cwrap .done{border-radius:28px}
+/* the bond: faint threads with light pulses passing between the two cards */
+.bond{position:absolute;top:0;bottom:0;right:100%;width:var(--gap);pointer-events:none;opacity:0;transition:opacity 1.2s .6s}
+.cwrap.in .bond{opacity:1}
+.bond::before{content:"";position:absolute;left:50%;top:15%;bottom:15%;width:40px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(225,6,0,.16),transparent 70%);filter:blur(6px);animation:bondbreathe 4s ease-in-out infinite}
+.bond i{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,rgba(17,17,20,.05),rgba(225,6,0,.35),rgba(225,6,0,.05))}
+.bond i:nth-child(1){top:24%}.bond i:nth-child(2){top:50%}.bond i:nth-child(3){top:76%}
+.bond i::after{content:"";position:absolute;top:-3px;left:0;width:7px;height:7px;border-radius:50%;background:#ff5a4f;box-shadow:0 0 10px 3px rgba(225,6,0,.55);animation:bondflow 2.8s ease-in-out infinite}
+.bond i:nth-child(2)::after{animation-direction:reverse;animation-delay:-.9s}
+.bond i:nth-child(3)::after{animation-delay:-1.8s}
+@keyframes bondflow{0%{left:-4px;opacity:0}20%,80%{opacity:1}100%{left:calc(100% - 3px);opacity:0}}
+@keyframes bondflowY{0%{top:-4px;opacity:0}20%,80%{opacity:1}100%{top:calc(100% - 3px);opacity:0}}
+@keyframes bondbreathe{50%{opacity:.4;transform:translateX(-50%) scaleY(.85)}}
+.cpanel{position:relative;background:#0f0f12;color:#f2f2f3;padding:44px 40px;overflow:hidden;isolation:isolate}
+.cpanel::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(225,6,0,.55),transparent 65%);top:-160px;right:-160px;z-index:-1;animation:drift 14s ease-in-out infinite}
+.cpanel::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,90,79,.22),transparent 65%);bottom:-140px;left:-120px;z-index:-1;animation:drift 18s ease-in-out infinite reverse}
+@keyframes drift{50%{transform:translate(-60px,50px) scale(1.15)}}
+.cpanel h3{font-size:1.5rem;margin-bottom:6px}
+.cpanel>p{color:#a7a7b0;font-size:.95rem;margin-bottom:30px}
+.citems{display:grid;gap:14px}
+.citem{display:flex;gap:14px;align-items:center;padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);opacity:0;transform:translateX(-26px);transition:background .3s,border-color .3s}
+.cwrap.in .citem{animation:slideIn .7s cubic-bezier(.2,.8,.2,1) forwards}
+.cwrap.in .citem:nth-child(2){animation-delay:.12s}.cwrap.in .citem:nth-child(3){animation-delay:.24s}.cwrap.in .citem:nth-child(4){animation-delay:.36s}
+@keyframes slideIn{to{opacity:1;transform:none}}
+.citem:hover{background:rgba(225,6,0,.1);border-color:rgba(225,6,0,.4)}
+.cic{position:relative;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--brand);color:#fff;font-size:1.05rem}
+.citem:hover .cic::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:1.5px solid var(--brand);animation:ring 1.2s ease-out infinite}
+@keyframes ring{to{transform:scale(1.6);opacity:0}}
+.ctext{flex:1;min-width:0}.ctext small{display:block;color:#9a9aa3;font-size:.76rem;letter-spacing:.04em}
+.ctext b{display:block;font-weight:600;font-size:.96rem;overflow-wrap:anywhere}
+.ctext .line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{flex:none;font:inherit;font-size:.74rem;font-weight:700;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:5px 11px;min-height:30px;cursor:pointer;transition:.25s}
+.chip:hover{background:var(--brand);border-color:var(--brand)}
+.chip.ok{background:#fff;color:#111;border-color:#fff}
+a.chip{display:inline-flex;align-items:center}
+.csocial{display:flex;gap:10px;margin-top:30px}
+.csocial a{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:.85rem;border:1px solid rgba(255,255,255,.15);transition:.3s}
+.csocial a:hover{background:var(--brand);border-color:var(--brand);transform:translateY(-4px) rotate(-6deg)}
+.cformbox{position:relative;padding:44px 40px}
+.cformbox h3{font-size:1.5rem;margin-bottom:4px}.cformbox>p{color:var(--muted);font-size:.95rem;margin-bottom:26px}
+#cform{display:grid;gap:22px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.fl{position:relative}
+.fl input,.fl select,.fl textarea{width:100%;border:0;border-bottom:1.5px solid #d6d6db;background:transparent;padding:22px 2px 9px;font:inherit;font-size:16px;color:var(--text);border-radius:0;outline:0;appearance:none;-webkit-appearance:none}
+.fl textarea{min-height:110px;resize:vertical}
+.fl select{cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23111' stroke-width='1.8' fill='none'/%3E%3C/svg%3E") right 4px center no-repeat}
+.fl label{position:absolute;left:2px;top:22px;color:#80838c;font-size:1rem;pointer-events:none;transform-origin:left top;transition:transform .25s,color .25s}
+.fl input:focus+label,.fl input:not(:placeholder-shown)+label,.fl textarea:focus+label,.fl textarea:not(:placeholder-shown)+label,.fl select:focus+label,.fl select:valid+label{transform:translateY(-19px) scale(.78);color:var(--brand);font-weight:600}
+.fl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--ink),var(--brand));transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.fl:focus-within::after{transform:scaleX(1)}
+.sendbtn{position:relative;overflow:hidden;justify-content:center;width:100%;margin-top:4px}
+.sendbtn::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .7s}
+.sendbtn:hover::before{left:120%}
+.sendbtn span{display:inline-block;transition:transform .25s}.sendbtn:hover span{transform:translateX(5px)}
+.sendbtn.busy{pointer-events:none}.sendbtn.busy span{display:none}
+.sendbtn.busy::after{content:"";width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.done{position:absolute;inset:0;background:#fff;padding:44px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;visibility:hidden;transform:scale(.97);transition:.45s}
+.cformbox.sent .done{opacity:1;visibility:visible;transform:none}
+.check{width:84px;height:84px;margin-bottom:18px}
+.check circle{fill:none;stroke:var(--brand);stroke-width:3;stroke-dasharray:252;stroke-dashoffset:252}
+.check path{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60}
+.cformbox.sent .check circle{animation:draw .7s .15s ease forwards}.cformbox.sent .check path{animation:draw .45s .75s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h3{font-size:1.45rem;margin-bottom:6px}.done p{color:var(--muted);max-width:380px;margin-bottom:22px}
+.sendopts{display:grid;gap:10px;width:min(340px,100%)}
+.sendopts .btn{justify-content:center;width:100%}
+.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:#000;transform:translateY(-3px)}
+.linkbtn{background:none;border:0;font:inherit;color:var(--muted);text-decoration:underline;cursor:pointer;margin-top:14px;min-height:44px}
+.linkbtn:hover{color:var(--brand)}
+
+footer{background:#0f0f11;color:#f2f2f3;padding:56px 0 30px;margin-top:40px;border-top:4px solid var(--brand)}
+footer .logo img{height:54px}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.foot p{color:#a0a0a8;max-width:340px;margin-top:14px;font-size:.92rem}
+.foot h4{margin-bottom:12px}.foot ul{list-style:none;display:grid;gap:8px}.foot ul a{color:#a0a0a8;font-size:.92rem}.foot ul a:hover{color:#ff4d40}
+.copy{text-align:center;color:#8a8a92;font-size:.85rem;margin-top:40px;padding-top:24px;border-top:1px solid #222227}
+.totop{position:fixed;right:24px;bottom:24px;width:48px;height:48px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:1.3rem;opacity:0;pointer-events:none;transition:.3s;z-index:40;border:0;cursor:pointer}
+.totop.show{opacity:1;pointer-events:auto}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .hero-grid,.about-grid,.cwrap{grid-template-columns:1fr}
+  .grid-3,.grid-4,.tools{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr;row-gap:40px}.steps::before{display:none}
+  .topbar{display:none}
+  .nav ul{position:fixed;top:82px;left:4%;right:4%;flex-direction:column;background:#fff;padding:12px;gap:4px;border-radius:20px;box-shadow:var(--shadow);transform:translateY(-140%);transition:.35s}
+  header.scrolled .nav ul{top:68px}
+  .nav ul a{padding:12px 18px}
+  .nav ul.open{transform:none}
+  .burger{display:block}.nav .btn{display:none}
+  .hero-visual{margin-top:30px}
+  .cwrap{--gap:56px}
+  .bond{right:0;left:0;top:auto;bottom:100%;width:auto;height:var(--gap)}
+  .bond::before{left:15%;right:15%;top:50%;bottom:auto;width:auto;height:40px;transform:translateY(-50%)}
+  .bond i{top:0!important;bottom:0;width:1px;height:auto;right:auto;background:linear-gradient(180deg,rgba(17,17,20,.05),rgba(225,6,0,.35),rgba(225,6,0,.05))}
+  .bond i:nth-child(1){left:24%}.bond i:nth-child(2){left:50%}.bond i:nth-child(3){left:76%}
+  .bond i::after{top:0;left:-3px;animation-name:bondflowY}
+}
+@media (max-width:620px){
+  section{padding:70px 0}
+  .grid-3,.grid-4,.tools,.about-points,.row2,.steps{grid-template-columns:1fr}
+  .cta-band{padding:30px 26px}
+  .cpanel,.cformbox,.done{padding:32px 22px}
+  .fc1{right:0}.fc2{left:0}
+  .logo img,header.scrolled .logo img{height:38px}
+  .nav,header.scrolled .nav{height:68px}
+  .nav ul,header.scrolled .nav ul{top:68px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="topbar"><div class="container">
+    <div class="tb-l"><span><i>✆</i> <b>+977 9807411240</b></span><span><i>✉</i> info@dineshpanjiyar.com.np</span></div>
+    <span><i>●</i> 7 days a week · Flexible hours, up to 16 hrs a day</span>
+  </div></div>
+  <nav class="container nav">
+    <a href="#home" class="logo" aria-label="digital dinesh — home"><img src="images/digital-dinesh-logo.webp" alt="digital dinesh" width="900" height="209"></a>
+    <ul id="menu">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary">Free Strategy Call <span>→</span></a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </nav>
+  <div class="progress" id="progress"></div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">🚀 Digital Marketing that Delivers</span>
+      <h1>We help brands<br><span class="typed" id="typed">grow online</span></h1>
+      <p>Digital Dinesh is a results-driven digital marketing studio founded by <strong>Dinesh Panjiyar</strong>. We combine data, creativity and the right tools to turn your audience into loyal customers.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Grow My Business →</a>
+        <a href="#tools" class="btn btn-ghost">Explore Our Toolkit</a>
+      </div>
+      <div class="hero-trust">
+        <div><strong data-count="12">0</strong><span>Marketing tools mastered</span></div>
+        <div><strong data-count="8">0</strong><span>Core services</span></div>
+        <div><strong data-count="100" data-suffix="%">0</strong><span>Data-driven decisions</span></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="dash">
+        <div class="dash-head"><b>Campaign Growth</b><span>● Live</span></div>
+        <div class="bars" id="bars">
+          <i data-h="28"></i><i data-h="38"></i><i data-h="34"></i><i data-h="50"></i><i data-h="47"></i><i data-h="63"></i><i data-h="72"></i><i data-h="68"></i><i data-h="84"></i><i data-h="96"></i>
+        </div>
+        <div class="dash-foot">
+          <div><small>Traffic</small><b>Organic</b><span class="up">▲ SEO</span></div>
+          <div><small>Leads</small><b>Qualified</b><span class="up">▲ Ads</span></div>
+          <div><small>Revenue</small><b>Growing</b><span class="up">▲ ROI</span></div>
+        </div>
+      </div>
+      <div class="float-card fc1"><span class="ic" style="background:#ffe7e5">📈</span><div>Search Rankings<small>Climbing every month</small></div></div>
+      <div class="float-card fc2"><span class="ic" style="background:#f1f1f3">🎯</span><div>Right Audience<small>Precision targeting</small></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee"><div class="track" id="track">
+  <span>SEO</span><span>Social Media Marketing</span><span>Google Ads</span><span>Content Strategy</span><span>Email Automation</span><span>Analytics</span><span>Branding</span><span>Website Design</span><span>Web Hosting</span>
+</div></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="founder reveal">
+      <div class="founder-in">
+        <div class="pop" tabindex="0" aria-label="Dinesh Panjiyar, founder of Digital Dinesh"><div class="pop-ring"></div><div class="pop-fig"><img src="images/dinesh-cutout.webp" alt="Dinesh Panjiyar, founder of Digital Dinesh" width="572" height="587"></div></div>
+        <h3>Dinesh Panjiyar</h3>
+        <p>Founder &amp; Digital Marketing Strategist</p>
+        <p style="margin-top:6px;font-size:.9rem">dineshpanjiyar.com.np</p>
+        <div class="socials">
+          <a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="X">X</a>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">About the Founder</span>
+      <h2>Marketing built on <span class="grad-text">strategy, not guesswork</span></h2>
+      <p class="lead">Dinesh Panjiyar founded Digital Dinesh with one mission: to give growing businesses the same powerful marketing that big brands enjoy — without the complexity. Every campaign starts with understanding your customers and ends with measurable results.</p>
+      <div class="about-points">
+        <div><span class="chk">✓</span><span><b>Data-first approach</b><small>Every decision is backed by analytics.</small></span></div>
+        <div><span class="chk">✓</span><span><b>Transparent reporting</b><small>Clear dashboards, no jargon.</small></span></div>
+        <div><span class="chk">✓</span><span><b>Creative that converts</b><small>Content built to engage and sell.</small></span></div>
+        <div><span class="chk">✓</span><span><b>Personal attention</b><small>Work directly with the founder.</small></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="center reveal">
+      <span class="eyebrow">What We Do</span>
+      <h2>Services that <span class="grad-text">move the needle</span></h2>
+      <p class="lead">A complete digital marketing and web suite to attract, engage and convert your ideal customers.</p>
+    </div>
+    <div class="grid-3 grid-4">
+      <div class="svc reveal"><div class="ico">🔍</div><h3>Search Engine Optimization</h3><p>Rank higher on Google with technical SEO, keyword strategy, on-page optimization and quality link building.</p></div>
+      <div class="svc reveal"><div class="ico">📱</div><h3>Social Media Marketing</h3><p>Build a loyal community on Instagram, Facebook, LinkedIn and YouTube with content calendars and engagement plans.</p></div>
+      <div class="svc reveal"><div class="ico">💰</div><h3>Pay-Per-Click Advertising</h3><p>High-ROI campaigns on Google Ads and Meta Ads with smart bidding, A/B testing and conversion tracking.</p></div>
+      <div class="svc reveal"><div class="ico">✍️</div><h3>Content Marketing</h3><p>Blogs, videos, infographics and copy that educate your audience and position your brand as an authority.</p></div>
+      <div class="svc reveal"><div class="ico">📧</div><h3>Email &amp; Automation</h3><p>Nurture leads with automated email journeys, newsletters and personalized offers that drive repeat sales.</p></div>
+      <div class="svc reveal"><div class="ico">📊</div><h3>Analytics &amp; Reporting</h3><p>Track what matters with GA4 dashboards, funnel analysis and monthly insight reports you can act on.</p></div>
+      <div class="svc reveal"><div class="ico">🖥️</div><h3>Website Design</h3><p>Fast, mobile-friendly websites and landing pages designed to reflect your brand and turn visitors into leads.</p></div>
+      <div class="svc reveal"><div class="ico">☁️</div><h3>Web Hosting</h3><p>Secure, reliable hosting with SSL, backups and domain setup, so your website stays fast and online.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="container">
+    <div class="center reveal">
+      <span class="eyebrow">Our Toolkit</span>
+      <h2>Digital marketing tools <span class="grad-text">we work with</span></h2>
+      <p class="lead">The right tool in the right hands makes all the difference. Here's what each tool does and how we use it to grow your business.</p>
+    </div>
+    <div class="tabs" id="toolTabs">
+      <button class="tab on" data-f="all">All Tools</button>
+      <button class="tab" data-f="seo">SEO</button>
+      <button class="tab" data-f="ads">Advertising</button>
+      <button class="tab" data-f="social">Social Media</button>
+      <button class="tab" data-f="email">Email &amp; CRM</button>
+      <button class="tab" data-f="analytics">Analytics</button>
+      <button class="tab" data-f="content">Content</button>
+    </div>
+    <div class="tools" id="toolGrid">
+
+      <div class="tool" data-c="analytics">
+        <div class="tool-top"><span class="tlogo" style="background:#f9ab00">GA</span><div><span class="cat">Analytics</span><h3>Google Analytics 4</h3></div></div>
+        <p>Google's free web analytics platform that tracks how visitors find and use your website, using an event-based model across web and apps.</p>
+        <ul><li>Traffic sources &amp; user behaviour</li><li>Conversion &amp; e-commerce tracking</li><li>Audience demographics &amp; journeys</li></ul>
+        <div class="use"><b>How we use it:</b> to discover which channels bring paying customers, so your budget goes where it works.</div>
+      </div>
+
+      <div class="tool" data-c="seo">
+        <div class="tool-top"><span class="tlogo" style="background:#4285f4">SC</span><div><span class="cat">SEO</span><h3>Google Search Console</h3></div></div>
+        <p>A free Google tool showing how your site performs in Google Search — which queries show your pages, clicks, rankings and indexing issues.</p>
+        <ul><li>Search queries &amp; click-through rates</li><li>Indexing and crawl error reports</li><li>Core Web Vitals &amp; mobile usability</li></ul>
+        <div class="use"><b>How we use it:</b> to fix technical problems and find "almost ranking" keywords that are quick wins.</div>
+      </div>
+
+      <div class="tool" data-c="seo">
+        <div class="tool-top"><span class="tlogo" style="background:#ff642d">SR</span><div><span class="cat">SEO &amp; Research</span><h3>Semrush</h3></div></div>
+        <p>An all-in-one visibility suite for keyword research, competitor analysis, site audits, rank tracking and content ideas.</p>
+        <ul><li>Keyword volume &amp; difficulty data</li><li>Competitor traffic &amp; ad research</li><li>Automated site health audits</li></ul>
+        <div class="use"><b>How we use it:</b> to uncover what your competitors rank for and build a plan to outrank them.</div>
+      </div>
+
+      <div class="tool" data-c="seo">
+        <div class="tool-top"><span class="tlogo" style="background:#054ada">Ah</span><div><span class="cat">SEO</span><h3>Ahrefs</h3></div></div>
+        <p>A powerful SEO toolset best known for its backlink index — showing who links to you and your competitors, plus keyword and content research.</p>
+        <ul><li>Backlink profile analysis</li><li>Content gap discovery</li><li>Broken link opportunities</li></ul>
+        <div class="use"><b>How we use it:</b> to plan link-building campaigns that grow your domain authority.</div>
+      </div>
+
+      <div class="tool" data-c="ads">
+        <div class="tool-top"><span class="tlogo" style="background:#34a853">Ad</span><div><span class="cat">Advertising</span><h3>Google Ads</h3></div></div>
+        <p>Google's advertising platform for showing ads on Search, YouTube, Display, Shopping and Maps — you pay when people engage.</p>
+        <ul><li>Search, Shopping &amp; YouTube campaigns</li><li>Performance Max &amp; smart bidding</li><li>Keyword planner &amp; conversion tracking</li></ul>
+        <div class="use"><b>How we use it:</b> to put your business in front of people actively searching for what you sell.</div>
+      </div>
+
+      <div class="tool" data-c="ads social">
+        <div class="tool-top"><span class="tlogo" style="background:#0866ff">M</span><div><span class="cat">Ads &amp; Social</span><h3>Meta Business Suite &amp; Ads Manager</h3></div></div>
+        <p>Meta's hub for managing Facebook and Instagram pages, inbox, content scheduling and paid advertising in one place.</p>
+        <ul><li>Detailed interest &amp; lookalike targeting</li><li>Reels, Stories &amp; feed ads</li><li>Unified inbox and post scheduling</li></ul>
+        <div class="use"><b>How we use it:</b> to reach new audiences and retarget website visitors who haven't bought yet.</div>
+      </div>
+
+      <div class="tool" data-c="social">
+        <div class="tool-top"><span class="tlogo" style="background:#143059">Hs</span><div><span class="cat">Social Media</span><h3>Hootsuite</h3></div></div>
+        <p>A social media management platform to schedule posts, monitor mentions and measure performance across many networks from one dashboard.</p>
+        <ul><li>Bulk scheduling across platforms</li><li>Social listening &amp; brand mentions</li><li>Engagement analytics reports</li></ul>
+        <div class="use"><b>How we use it:</b> to keep your brand posting consistently and responding quickly.</div>
+      </div>
+
+      <div class="tool" data-c="email">
+        <div class="tool-top"><span class="tlogo" style="background:#e2a400;color:#111">Mc</span><div><span class="cat">Email Marketing</span><h3>Mailchimp</h3></div></div>
+        <p>A popular email marketing platform with drag-and-drop templates, audience segmentation and automated customer journeys.</p>
+        <ul><li>Newsletters &amp; promotional campaigns</li><li>Welcome, abandoned-cart &amp; re-engagement flows</li><li>A/B testing of subject lines</li></ul>
+        <div class="use"><b>How we use it:</b> to turn one-time buyers into repeat customers with timely, personal emails.</div>
+      </div>
+
+      <div class="tool" data-c="email">
+        <div class="tool-top"><span class="tlogo" style="background:#ff7a59">Hb</span><div><span class="cat">CRM &amp; Automation</span><h3>HubSpot</h3></div></div>
+        <p>A CRM platform that connects marketing, sales and service — track every lead from first visit to closed deal.</p>
+        <ul><li>Free CRM &amp; contact management</li><li>Landing pages, forms &amp; lead scoring</li><li>Marketing automation workflows</li></ul>
+        <div class="use"><b>How we use it:</b> to build a lead pipeline so no enquiry ever slips through the cracks.</div>
+      </div>
+
+      <div class="tool" data-c="content">
+        <div class="tool-top"><span class="tlogo" style="background:linear-gradient(135deg,#00c4cc,#7d2ae8)">Cv</span><div><span class="cat">Design &amp; Content</span><h3>Canva</h3></div></div>
+        <p>An easy online design tool for social posts, ads, presentations, videos and brand kits — with thousands of templates.</p>
+        <ul><li>On-brand templates &amp; brand kit</li><li>Short video &amp; Reel editing</li><li>Team collaboration</li></ul>
+        <div class="use"><b>How we use it:</b> to produce scroll-stopping visuals quickly and keep your brand consistent.</div>
+      </div>
+
+      <div class="tool" data-c="content seo">
+        <div class="tool-top"><span class="tlogo" style="background:#21759b">Wp</span><div><span class="cat">Website &amp; CMS</span><h3>WordPress</h3></div></div>
+        <p>The world's most widely used content management system, powering websites and blogs with thousands of themes and plugins.</p>
+        <ul><li>SEO-friendly blogs &amp; landing pages</li><li>Plugins like Yoast / Rank Math</li><li>WooCommerce for online stores</li></ul>
+        <div class="use"><b>How we use it:</b> to build fast websites that rank well and convert visitors into leads.</div>
+      </div>
+
+      <div class="tool" data-c="analytics">
+        <div class="tool-top"><span class="tlogo" style="background:#fd3a5c">Hj</span><div><span class="cat">User Behaviour</span><h3>Hotjar</h3></div></div>
+        <p>A behaviour analytics tool with heatmaps, session recordings and on-site surveys that show how real people use your pages.</p>
+        <ul><li>Click &amp; scroll heatmaps</li><li>Session recordings</li><li>Feedback widgets &amp; surveys</li></ul>
+        <div class="use"><b>How we use it:</b> to spot where visitors get stuck and improve your conversion rate.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="container">
+    <div class="center reveal">
+      <span class="eyebrow">How We Work</span>
+      <h2>A proven <span class="grad-text">4-step growth process</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">01</div><h3>Discover</h3><p>We audit your brand, website, competitors and audience to find the biggest opportunities.</p></div>
+      <div class="step reveal"><div class="num">02</div><h3>Strategize</h3><p>A custom roadmap with clear goals, channels, budget and KPIs tailored to your business.</p></div>
+      <div class="step reveal"><div class="num">03</div><h3>Execute</h3><p>We launch campaigns, create content and optimize your funnels with precision.</p></div>
+      <div class="step reveal"><div class="num">04</div><h3>Measure &amp; Scale</h3><p>Track results, double down on what works, and scale your growth month after month.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2>Ready to take your business to <span class="grad-text">the next level?</span></h2>
+      <a href="#contact" class="btn btn-primary">Book a Free Consultation →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact" style="padding-top:60px">
+  <div class="container">
+    <div class="center reveal">
+      <span class="eyebrow">Get in Touch</span>
+      <h2>Let's <span class="grad-text">grow together</span></h2>
+      <p class="lead">Tell us about your business and goals. Dinesh will personally get back to you with ideas.</p>
+    </div>
+    <div class="cwrap reveal">
+      <div class="cpanel">
+        <h3>Contact details</h3>
+        <p>Reach out directly, or send a message with the form.</p>
+        <div class="citems">
+          <div class="citem"><span class="cic">✉</span><span class="ctext"><small>Email</small><span class="line"><b>info@dineshpanjiyar.com.np</b><button type="button" class="chip" data-copy="info@dineshpanjiyar.com.np">Copy</button></span></span></div>
+          <div class="citem"><span class="cic">✆</span><span class="ctext"><small>Phone / WhatsApp · Nepal</small><span class="line"><b>+977 9807411240</b><button type="button" class="chip" data-copy="+9779807411240">Copy</button><a class="chip" href="https://wa.me/9779807411240" target="_blank" rel="noopener">Chat</a></span></span></div>
+          <div class="citem"><span class="cic">✆</span><span class="ctext"><small>Phone / WhatsApp · UAE</small><span class="line"><b>+971 521082906</b><button type="button" class="chip" data-copy="+971521082906">Copy</button><a class="chip" href="https://wa.me/971521082906" target="_blank" rel="noopener">Chat</a></span></span></div>
+          <div class="citem"><span class="cic">◷</span><span class="ctext"><small>Working hours</small><b>Mon – Sun · Flexible hours, up to 16 hrs a day</b></span></div>
+        </div>
+        <div class="csocial"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="X">X</a></div>
+      </div>
+      <div class="cformbox" id="cbox">
+        <div class="bond" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h3>Send a message</h3>
+        <p>www.dineshpanjiyar.com.np</p>
+        <form id="cform" novalidate>
+          <div class="row2">
+            <div class="fl"><input id="f-name" required placeholder=" "><label for="f-name">Your name</label></div>
+            <div class="fl"><input id="f-email" required type="email" placeholder=" "><label for="f-email">Email address</label></div>
+          </div>
+          <div class="row2">
+            <div class="fl"><input id="f-biz" placeholder=" "><label for="f-biz">Business / Website</label></div>
+            <div class="fl"><select id="f-svc" required><option value=""></option><option>SEO</option><option>Social Media Marketing</option><option>Google / Meta Ads</option><option>Content Marketing</option><option>Email Marketing</option><option>Website Design</option><option>Web Hosting</option><option>Complete Digital Strategy</option></select><label for="f-svc">Service you need</label></div>
+          </div>
+          <div class="fl"><textarea id="f-msg" placeholder=" "></textarea><label for="f-msg">Tell us about your goals</label></div>
+          <button class="btn btn-primary sendbtn" type="submit" id="sendbtn">Send Message <span>→</span></button>
+        </form>
+        <div class="done" id="done" aria-live="polite">
+          <svg class="check" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40"/><path d="M26 43l11 11 21-23"/></svg>
+          <h3>Your message is ready</h3>
+          <p>Choose how you'd like to send it to Dinesh.</p>
+          <div class="sendopts">
+            <a class="btn btn-primary" id="viaWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+            <a class="btn btn-dark" id="viaMail" href="#">Send by email</a>
+            <button type="button" class="btn btn-ghost" id="viaCopy">Copy message</button>
+          </div>
+          <button type="button" class="linkbtn" id="editMsg">Edit message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div><a href="#home" class="logo" aria-label="digital dinesh — back to top"><img src="images/digital-dinesh-logo-white.webp" alt="digital dinesh" width="900" height="209"></a><p>Digital marketing that grows businesses — founded by Dinesh Panjiyar.</p></div>
+      <div><h4>Services</h4><ul><li><a href="#services">SEO</a></li><li><a href="#services">Social Media</a></li><li><a href="#services">Paid Ads</a></li><li><a href="#services">Content</a></li><li><a href="#services">Website Design</a></li><li><a href="#services">Web Hosting</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="#about">About</a></li><li><a href="#tools">Tools</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    </div>
+    <p class="copy">© <span id="yr"></span> Digital Dinesh · All rights reserved.</p>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#yr').textContent=new Date().getFullYear();
+
+// header + to-top + active link
+const links=$$('#menu a'),secs=links.map(a=>$(a.getAttribute('href')));
+addEventListener('scroll',()=>{
+  const y=scrollY;$('#hdr').classList.toggle('scrolled',y>30);$('#progress').style.width=Math.min(100,y/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'%';$('#totop').classList.toggle('show',y>600);
+  let cur=0;secs.forEach((s,i)=>{if(s&&s.offsetTop-140<=y)cur=i});
+  links.forEach((a,i)=>a.classList.toggle('active',i===cur));
+});
+$('#totop').onclick=()=>scrollTo({top:0});
+$('#burger').onclick=()=>$('#menu').classList.toggle('open');
+links.forEach(a=>a.onclick=()=>$('#menu').classList.remove('open'));
+
+// typing effect
+const words=['grow online','rank on Google','win on social','get more leads','scale revenue'];
+let wi=0,ci=words[0].length,del=true;const tEl=$('#typed');
+(function type(){const w=words[wi];tEl.textContent=w.slice(0,ci);
+  if(del){ci--;if(ci<0){del=false;wi=(wi+1)%words.length;ci=0}}
+  else{ci++;if(ci>words[wi].length){del=true;setTimeout(type,1600);return}}
+  setTimeout(type,del?45:90)})();
+
+// marquee duplicate
+$('#track').innerHTML+=$('#track').innerHTML;
+
+// reveal + counters + bars
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.12});
+$$('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*0.1+'s';io.observe(el)});
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,t=+el.dataset.count,sf=el.dataset.suffix||'+';let n=0;const st=Math.max(1,Math.ceil(t/50));
+  const iv=setInterval(()=>{n+=st;if(n>=t){n=t;clearInterval(iv)}el.textContent=n+sf},28);cio.unobserve(el)}));
+$$('[data-count]').forEach(el=>cio.observe(el));
+setTimeout(()=>$$('#bars i').forEach((b,i)=>setTimeout(()=>b.style.height=b.dataset.h+'%',i*90)),400);
+setInterval(()=>$$('#bars i').forEach((b,i)=>{const base=+b.dataset.h;b.style.height=Math.min(100,base+(Math.random()*12-6))+'%'}),2600);
+
+// filter helper
+function filters(tabSel,itemSel){$$(tabSel+' .tab').forEach(t=>t.onclick=()=>{
+  $$(tabSel+' .tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');const f=t.dataset.f;
+  $$(itemSel).forEach(it=>{const show=f==='all'||it.dataset.c.split(' ').includes(f);it.classList.toggle('hide',!show);if(show){it.classList.add('in')}})})}
+filters('#toolTabs','.tool');
+
+// form
+// contact: copy chips
+function flash(b,t){const o=b.dataset.label||b.textContent;b.dataset.label=o;b.textContent=t;b.classList.add('ok');setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},1600)}
+$$('[data-copy]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copy).then(()=>flash(b,'Copied'),()=>flash(b,'Select & copy')));
+// contact: prepare message, then let the visitor choose how to send it
+let msgText='';
+$('#cform').onsubmit=e=>{e.preventDefault();const f=e.target;
+  if(!f.checkValidity()){f.reportValidity();return}
+  const v=id=>$('#'+id).value.trim();
+  msgText=`Hello Dinesh,\n\nName: ${v('f-name')}\nEmail: ${v('f-email')}\nBusiness: ${v('f-biz')||'-'}\nService: ${v('f-svc')}\n\n${v('f-msg')||''}`;
+  $('#viaWa').href='https://wa.me/9779807411240?text='+encodeURIComponent(msgText);
+  $('#viaMail').href='mailto:info@dineshpanjiyar.com.np?subject='+encodeURIComponent('Enquiry: '+v('f-svc'))+'&body='+encodeURIComponent(msgText);
+  const btn=$('#sendbtn');btn.classList.add('busy');
+  setTimeout(()=>{btn.classList.remove('busy');$('#cbox').classList.add('sent')},700)};
+$('#viaCopy').onclick=e=>navigator.clipboard.writeText(msgText).then(()=>flash(e.target,'Copied: paste it into an email'),()=>flash(e.target,'Copy not allowed here'));
+$('#editMsg').onclick=()=>$('#cbox').classList.remove('sent');
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
