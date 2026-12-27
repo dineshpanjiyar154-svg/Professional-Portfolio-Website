@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Digital Dinesh — Digital Marketing by Dinesh Panjiyar</title>
-<meta name="claude:search" content="A one-page website for a digital marketing agency, in a clean white, black and red theme matching its digital dinesh logo. Visitors read about the founder, eight services including website design and hosting, and 12 marketing tools they can filter by category, see a four-step process, and fill in an animated contact form that prepares a message to send by WhatsApp or email. Similar to an agency landing page or portfolio site.">
+<meta name="claude:search" content="A one-page website for a digital marketing agency, in a clean white, black and red theme matching its digital dinesh logo. Visitors read about the founder, eight services including website design and hosting, and 12 marketing tools they can filter by category, see a four-step process, and fill in an animated contact form that emails the message straight to the agency and shows a thank-you note. Similar to an agency landing page or portfolio site.">
 <meta name="description" content="Digital Dinesh — digital marketing agency founded by Dinesh Panjiyar. SEO, social media, paid ads, content and analytics that grow your business.">
 <style>
 :root{
@@ -244,6 +244,7 @@ a.chip{display:inline-flex;align-items:center}
 .btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:#000;transform:translateY(-3px)}
 .linkbtn{background:none;border:0;font:inherit;color:var(--muted);text-decoration:underline;cursor:pointer;margin-top:14px;min-height:44px}
 .linkbtn:hover{color:var(--brand)}
+.ferr{color:var(--brand);font-size:.9rem;font-weight:600}
 
 footer{background:#0f0f11;color:#f2f2f3;padding:56px 0 30px;margin-top:40px;border-top:4px solid var(--brand)}
 footer .logo img{height:54px}
@@ -626,18 +627,14 @@ footer .logo img{height:54px}
             <div class="fl"><select id="f-svc" required><option value=""></option><option>SEO</option><option>Social Media Marketing</option><option>Google / Meta Ads</option><option>Content Marketing</option><option>Email Marketing</option><option>Website Design</option><option>Web Hosting</option><option>Complete Digital Strategy</option></select><label for="f-svc">Service you need</label></div>
           </div>
           <div class="fl"><textarea id="f-msg" placeholder=" "></textarea><label for="f-msg">Tell us about your goals</label></div>
+          <p class="ferr" id="ferr" role="alert" hidden>Sorry, your message couldn't be sent. Please try again or email info@dineshpanjiyar.com.np directly.</p>
           <button class="btn btn-primary sendbtn" type="submit" id="sendbtn">Send Message <span>→</span></button>
         </form>
         <div class="done" id="done" aria-live="polite">
           <svg class="check" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40"/><path d="M26 43l11 11 21-23"/></svg>
-          <h3>Your message is ready</h3>
-          <p>Choose how you'd like to send it to Dinesh.</p>
-          <div class="sendopts">
-            <a class="btn btn-primary" id="viaWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
-            <a class="btn btn-dark" id="viaMail" href="#">Send by email</a>
-            <button type="button" class="btn btn-ghost" id="viaCopy">Copy message</button>
-          </div>
-          <button type="button" class="linkbtn" id="editMsg">Edit message</button>
+          <h3>Thank you!</h3>
+          <p>Your message has been sent to Dinesh. He'll personally get back to you soon.</p>
+          <button type="button" class="linkbtn" id="editMsg">Send another message</button>
         </div>
       </div>
     </div>
@@ -707,17 +704,21 @@ filters('#toolTabs','.tool');
 // contact: copy chips
 function flash(b,t){const o=b.dataset.label||b.textContent;b.dataset.label=o;b.textContent=t;b.classList.add('ok');setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},1600)}
 $$('[data-copy]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copy).then(()=>flash(b,'Copied'),()=>flash(b,'Select & copy')));
-// contact: prepare message, then let the visitor choose how to send it
-let msgText='';
-$('#cform').onsubmit=e=>{e.preventDefault();const f=e.target;
+// contact: send the message by email through FormSubmit; on any failure show the error and keep the visitor's text
+$('#cform').onsubmit=async e=>{e.preventDefault();const f=e.target;
   if(!f.checkValidity()){f.reportValidity();return}
-  const v=id=>$('#'+id).value.trim();
-  msgText=`Hello Dinesh,\n\nName: ${v('f-name')}\nEmail: ${v('f-email')}\nBusiness: ${v('f-biz')||'-'}\nService: ${v('f-svc')}\n\n${v('f-msg')||''}`;
-  $('#viaWa').href='https://wa.me/9779807411240?text='+encodeURIComponent(msgText);
-  $('#viaMail').href='mailto:info@dineshpanjiyar.com.np?subject='+encodeURIComponent('Enquiry: '+v('f-svc'))+'&body='+encodeURIComponent(msgText);
-  const btn=$('#sendbtn');btn.classList.add('busy');
-  setTimeout(()=>{btn.classList.remove('busy');$('#cbox').classList.add('sent')},700)};
-$('#viaCopy').onclick=e=>navigator.clipboard.writeText(msgText).then(()=>flash(e.target,'Copied: paste it into an email'),()=>flash(e.target,'Copy not allowed here'));
+  const v=id=>$('#'+id).value.trim(),btn=$('#sendbtn'),err=$('#ferr');
+  err.hidden=true;btn.classList.add('busy');
+  const data={name:v('f-name'),email:v('f-email'),business:v('f-biz')||'-',service:v('f-svc'),message:v('f-msg')||'-',_subject:'Website enquiry: '+v('f-svc'),_template:'table',_captcha:'false'};
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/dineshpanjiyar154@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify(data)});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||String(d.success)==='false')throw d.message||0;
+    f.reset();$('#cbox').classList.add('sent');
+  }catch(m){
+    err.textContent=typeof m==='string'&&m?m:"Sorry, your message couldn't be sent. Please try again or email info@dineshpanjiyar.com.np directly.";err.hidden=false}
+  finally{btn.classList.remove('busy')}};
 $('#editMsg').onclick=()=>$('#cbox').classList.remove('sent');
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

@@ -12,7 +12,7 @@ Plain HTML, CSS and JavaScript in a single `index.html`, with no build step and 
 - **Services:** 8 cards, including Website Design and Web Hosting
 - **Tools:** 12 marketing tools with filter tabs
 - **Process:** 4-step growth process
-- **Contact:** animated contact panel and a floating-label form that prepares the visitor's message to send by WhatsApp or email
+- **Contact:** animated contact panel and a floating-label form that emails enquiries through FormSubmit
 
 Theme: white, black (`#111114`) and red (`#e10600`), matching the logo.
 
