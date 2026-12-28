@@ -245,6 +245,9 @@ a.chip{display:inline-flex;align-items:center}
 .linkbtn{background:none;border:0;font:inherit;color:var(--muted);text-decoration:underline;cursor:pointer;margin-top:14px;min-height:44px}
 .linkbtn:hover{color:var(--brand)}
 .ferr{color:var(--brand);font-size:.9rem;font-weight:600}
+.cformbox.alt #altp{opacity:1;visibility:visible;transform:none}
+.alticon{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px;background:rgba(225,6,0,.08);border:1.5px solid var(--brand);color:var(--brand);font-size:1.7rem;animation:altpop .6s cubic-bezier(.34,1.45,.5,1)}
+@keyframes altpop{from{transform:scale(.6);opacity:0}}
 
 footer{background:#0f0f11;color:#f2f2f3;padding:56px 0 30px;margin-top:40px;border-top:4px solid var(--brand)}
 footer .logo img{height:54px}
@@ -636,6 +639,17 @@ footer .logo img{height:54px}
           <p>Your message has been sent to Dinesh. He'll personally get back to you soon.</p>
           <button type="button" class="linkbtn" id="editMsg">Send another message</button>
         </div>
+        <div class="done" id="altp" aria-live="polite">
+          <span class="alticon" aria-hidden="true">✉</span>
+          <h3>Send it with one tap</h3>
+          <p>We couldn't reach our mail service from here, so your message hasn't been sent yet. It's ready below — choose how to send it to Dinesh.</p>
+          <div class="sendopts">
+            <a class="btn btn-primary" id="viaWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+            <a class="btn btn-dark" id="viaMail" href="#">Send by email</a>
+            <button type="button" class="btn btn-ghost" id="viaCopy">Copy message</button>
+          </div>
+          <button type="button" class="linkbtn" id="altBack">Back to the form</button>
+        </div>
       </div>
     </div>
   </div>
@@ -704,7 +718,7 @@ filters('#toolTabs','.tool');
 // contact: copy chips
 function flash(b,t){const o=b.dataset.label||b.textContent;b.dataset.label=o;b.textContent=t;b.classList.add('ok');setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},1600)}
 $$('[data-copy]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copy).then(()=>flash(b,'Copied'),()=>flash(b,'Select & copy')));
-// contact: send the message by email through FormSubmit; on any failure show the error and keep the visitor's text
+// contact: send the message by email through FormSubmit; if the service can't be reached, offer WhatsApp / email / copy instead
 $('#cform').onsubmit=async e=>{e.preventDefault();const f=e.target;
   if(!f.checkValidity()){f.reportValidity();return}
   const v=id=>$('#'+id).value.trim(),btn=$('#sendbtn'),err=$('#ferr');
@@ -717,8 +731,16 @@ $('#cform').onsubmit=async e=>{e.preventDefault();const f=e.target;
     if(!r.ok||String(d.success)==='false')throw d.message||0;
     f.reset();$('#cbox').classList.add('sent');
   }catch(m){
-    err.textContent=typeof m==='string'&&m?m:"Sorry, your message couldn't be sent. Please try again or email info@dineshpanjiyar.com.np directly.";err.hidden=false}
+    if(typeof m==='string'&&m){err.textContent=m;err.hidden=false;return}
+    // mail service unreachable (offline, blocked, or the claude.ai preview): offer one-tap sending instead
+    msgText=`Hello Dinesh,\n\nName: ${data.name}\nEmail: ${data.email}\nBusiness: ${data.business}\nService: ${data.service}\n\n${data.message}`;
+    $('#viaWa').href='https://wa.me/9779807411240?text='+encodeURIComponent(msgText);
+    $('#viaMail').href='mailto:info@dineshpanjiyar.com.np?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent(msgText);
+    $('#cbox').classList.add('alt')}
   finally{btn.classList.remove('busy')}};
+let msgText='';
+$('#viaCopy').onclick=e=>navigator.clipboard.writeText(msgText).then(()=>flash(e.target,'Copied: paste it into an email'),()=>flash(e.target,'Copy not allowed here'));
+$('#altBack').onclick=()=>$('#cbox').classList.remove('alt');
 $('#editMsg').onclick=()=>$('#cbox').classList.remove('sent');
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
