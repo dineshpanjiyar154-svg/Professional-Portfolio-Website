@@ -705,7 +705,7 @@ filters('#toolTabs','.tool');
 // contact: copy chips
 function flash(b,t){const o=b.dataset.label||b.textContent;b.dataset.label=o;b.textContent=t;b.classList.add('ok');setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},1600)}
 $$('[data-copy]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copy).then(()=>flash(b,'Copied'),()=>flash(b,'Select & copy')));
-// contact: validate inline (no browser pop-ups), then send by email through FormSubmit, copied to info@dineshpanjiyar.com.np
+// contact: validate inline (no browser pop-ups), then send by email through FormSubmit to info@dineshpanjiyar.com.np
 const hints={'f-name':'Please enter your name.','f-email':'Please enter a valid email address.','f-svc':'Please choose the service you need.'};
 function clearBad(fl){fl.classList.remove('bad');const h=fl.querySelector('.fhint');if(h)h.outerHTML=''}
 $$('#cform .fl').forEach(fl=>{fl.addEventListener('input',()=>clearBad(fl));fl.addEventListener('change',()=>clearBad(fl))});
@@ -716,9 +716,9 @@ $('#cform').onsubmit=async e=>{e.preventDefault();const f=e.target;
   if(bad.length){bad.forEach(el=>{const fl=el.closest('.fl');fl.classList.add('bad');const h=document.createElement('small');h.className='fhint';h.textContent=hints[el.id]||'Please fill in this field.';fl.append(h)});bad[0].focus();return}
   const v=id=>$('#'+id).value.trim(),btn=$('#sendbtn'),err=$('#ferr');
   err.hidden=true;btn.classList.add('busy');
-  const data={name:v('f-name'),email:v('f-email'),business:v('f-biz')||'-',service:v('f-svc'),message:v('f-msg')||'-',_subject:'Website enquiry: '+v('f-svc'),_cc:'info@dineshpanjiyar.com.np',_replyto:v('f-email'),_template:'table',_captcha:'false'};
+  const data={name:v('f-name'),email:v('f-email'),business:v('f-biz')||'-',service:v('f-svc'),message:v('f-msg')||'-',_subject:'Website enquiry: '+v('f-svc'),_replyto:v('f-email'),_template:'table',_captcha:'false'};
   try{
-    const r=await fetch('https://formsubmit.co/ajax/69e0413a0005979df19b8e291efbb75f',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+    const r=await fetch('https://formsubmit.co/ajax/info@dineshpanjiyar.com.np',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify(data)});
     const d=await r.json().catch(()=>({}));
     if(!r.ok||String(d.success)==='false')throw d.message||0;
