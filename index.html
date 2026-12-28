@@ -239,15 +239,13 @@ a.chip{display:inline-flex;align-items:center}
 .cformbox.sent .check circle{animation:draw .7s .15s ease forwards}.cformbox.sent .check path{animation:draw .45s .75s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .done h3{font-size:1.45rem;margin-bottom:6px}.done p{color:var(--muted);max-width:380px;margin-bottom:22px}
-.sendopts{display:grid;gap:10px;width:min(340px,100%)}
-.sendopts .btn{justify-content:center;width:100%}
-.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:#000;transform:translateY(-3px)}
 .linkbtn{background:none;border:0;font:inherit;color:var(--muted);text-decoration:underline;cursor:pointer;margin-top:14px;min-height:44px}
 .linkbtn:hover{color:var(--brand)}
-.ferr{color:var(--brand);font-size:.9rem;font-weight:600}
-.cformbox.alt #altp{opacity:1;visibility:visible;transform:none}
-.alticon{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px;background:rgba(225,6,0,.08);border:1.5px solid var(--brand);color:var(--brand);font-size:1.7rem;animation:altpop .6s cubic-bezier(.34,1.45,.5,1)}
-@keyframes altpop{from{transform:scale(.6);opacity:0}}
+.ferr{color:var(--brand);font-size:.9rem;font-weight:600;background:rgba(225,6,0,.06);border-left:3px solid var(--brand);padding:10px 12px;border-radius:0 10px 10px 0}
+.fl.bad input,.fl.bad select,.fl.bad textarea{border-bottom-color:var(--brand)}
+.fl.bad label{color:var(--brand)}
+.fhint{display:block;color:var(--brand);font-size:.8rem;font-weight:600;margin-top:6px;animation:hintIn .3s ease}
+@keyframes hintIn{from{opacity:0;transform:translateY(-4px)}}
 
 footer{background:#0f0f11;color:#f2f2f3;padding:56px 0 30px;margin-top:40px;border-top:4px solid var(--brand)}
 footer .logo img{height:54px}
@@ -630,7 +628,7 @@ footer .logo img{height:54px}
             <div class="fl"><select id="f-svc" required><option value=""></option><option>SEO</option><option>Social Media Marketing</option><option>Google / Meta Ads</option><option>Content Marketing</option><option>Email Marketing</option><option>Website Design</option><option>Web Hosting</option><option>Complete Digital Strategy</option></select><label for="f-svc">Service you need</label></div>
           </div>
           <div class="fl"><textarea id="f-msg" placeholder=" "></textarea><label for="f-msg">Tell us about your goals</label></div>
-          <p class="ferr" id="ferr" role="alert" hidden>Sorry, your message couldn't be sent. Please try again or email info@dineshpanjiyar.com.np directly.</p>
+          <p class="ferr" id="ferr" role="alert" hidden></p>
           <button class="btn btn-primary sendbtn" type="submit" id="sendbtn">Send Message <span>→</span></button>
         </form>
         <div class="done" id="done" aria-live="polite">
@@ -638,17 +636,6 @@ footer .logo img{height:54px}
           <h3>Thank you!</h3>
           <p>Your message has been sent to Dinesh. He'll personally get back to you soon.</p>
           <button type="button" class="linkbtn" id="editMsg">Send another message</button>
-        </div>
-        <div class="done" id="altp" aria-live="polite">
-          <span class="alticon" aria-hidden="true">✉</span>
-          <h3>Send it with one tap</h3>
-          <p>We couldn't reach our mail service from here, so your message hasn't been sent yet. It's ready below — choose how to send it to Dinesh.</p>
-          <div class="sendopts">
-            <a class="btn btn-primary" id="viaWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
-            <a class="btn btn-dark" id="viaMail" href="#">Send by email</a>
-            <button type="button" class="btn btn-ghost" id="viaCopy">Copy message</button>
-          </div>
-          <button type="button" class="linkbtn" id="altBack">Back to the form</button>
         </div>
       </div>
     </div>
@@ -718,29 +705,26 @@ filters('#toolTabs','.tool');
 // contact: copy chips
 function flash(b,t){const o=b.dataset.label||b.textContent;b.dataset.label=o;b.textContent=t;b.classList.add('ok');setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},1600)}
 $$('[data-copy]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copy).then(()=>flash(b,'Copied'),()=>flash(b,'Select & copy')));
-// contact: send the message by email through FormSubmit; if the service can't be reached, offer WhatsApp / email / copy instead
+// contact: validate inline (no browser pop-ups), then send by email through FormSubmit, copied to info@dineshpanjiyar.com.np
+const hints={'f-name':'Please enter your name.','f-email':'Please enter a valid email address.','f-svc':'Please choose the service you need.'};
+function clearBad(fl){fl.classList.remove('bad');const h=fl.querySelector('.fhint');if(h)h.outerHTML=''}
+$$('#cform .fl').forEach(fl=>{fl.addEventListener('input',()=>clearBad(fl));fl.addEventListener('change',()=>clearBad(fl))});
+const FAIL="Sorry, your message couldn't be sent right now. Please try again in a moment, or email info@dineshpanjiyar.com.np.";
 $('#cform').onsubmit=async e=>{e.preventDefault();const f=e.target;
-  if(!f.checkValidity()){f.reportValidity();return}
+  const bad=[...f.querySelectorAll('input,select,textarea')].filter(el=>!el.checkValidity());
+  $$('#cform .fl').forEach(clearBad);
+  if(bad.length){bad.forEach(el=>{const fl=el.closest('.fl');fl.classList.add('bad');const h=document.createElement('small');h.className='fhint';h.textContent=hints[el.id]||'Please fill in this field.';fl.append(h)});bad[0].focus();return}
   const v=id=>$('#'+id).value.trim(),btn=$('#sendbtn'),err=$('#ferr');
   err.hidden=true;btn.classList.add('busy');
-  const data={name:v('f-name'),email:v('f-email'),business:v('f-biz')||'-',service:v('f-svc'),message:v('f-msg')||'-',_subject:'Website enquiry: '+v('f-svc'),_template:'table',_captcha:'false'};
+  const data={name:v('f-name'),email:v('f-email'),business:v('f-biz')||'-',service:v('f-svc'),message:v('f-msg')||'-',_subject:'Website enquiry: '+v('f-svc'),_cc:'info@dineshpanjiyar.com.np',_replyto:v('f-email'),_template:'table',_captcha:'false'};
   try{
     const r=await fetch('https://formsubmit.co/ajax/69e0413a0005979df19b8e291efbb75f',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify(data)});
     const d=await r.json().catch(()=>({}));
     if(!r.ok||String(d.success)==='false')throw d.message||0;
     f.reset();$('#cbox').classList.add('sent');
-  }catch(m){
-    if(typeof m==='string'&&m){err.textContent=m;err.hidden=false;return}
-    // mail service unreachable (offline, blocked, or the claude.ai preview): offer one-tap sending instead
-    msgText=`Hello Dinesh,\n\nName: ${data.name}\nEmail: ${data.email}\nBusiness: ${data.business}\nService: ${data.service}\n\n${data.message}`;
-    $('#viaWa').href='https://wa.me/9779807411240?text='+encodeURIComponent(msgText);
-    $('#viaMail').href='mailto:info@dineshpanjiyar.com.np?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent(msgText);
-    $('#cbox').classList.add('alt')}
+  }catch(m){err.textContent=typeof m==='string'&&m?m:FAIL;err.hidden=false}
   finally{btn.classList.remove('busy')}};
-let msgText='';
-$('#viaCopy').onclick=e=>navigator.clipboard.writeText(msgText).then(()=>flash(e.target,'Copied: paste it into an email'),()=>flash(e.target,'Copy not allowed here'));
-$('#altBack').onclick=()=>$('#cbox').classList.remove('alt');
 $('#editMsg').onclick=()=>$('#cbox').classList.remove('sent');
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
