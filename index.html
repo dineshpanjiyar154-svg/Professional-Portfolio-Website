@@ -725,7 +725,7 @@ $('#cform').onsubmit=async e=>{e.preventDefault();const f=e.target;
   err.hidden=true;btn.classList.add('busy');
   const data={name:v('f-name'),email:v('f-email'),business:v('f-biz')||'-',service:v('f-svc'),message:v('f-msg')||'-',_subject:'Website enquiry: '+v('f-svc'),_template:'table',_captcha:'false'};
   try{
-    const r=await fetch('https://formsubmit.co/ajax/dineshpanjiyar154@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+    const r=await fetch('https://formsubmit.co/ajax/69e0413a0005979df19b8e291efbb75f',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify(data)});
     const d=await r.json().catch(()=>({}));
     if(!r.ok||String(d.success)==='false')throw d.message||0;
