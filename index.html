@@ -241,6 +241,7 @@ a.chip{display:inline-flex;align-items:center}
 .done h3{font-size:1.45rem;margin-bottom:6px}.done p{color:var(--muted);max-width:380px;margin-bottom:22px}
 .linkbtn{background:none;border:0;font:inherit;color:var(--muted);text-decoration:underline;cursor:pointer;margin-top:14px;min-height:44px}
 .linkbtn:hover{color:var(--brand)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .ferr{color:var(--brand);font-size:.9rem;font-weight:600;background:rgba(225,6,0,.06);border-left:3px solid var(--brand);padding:10px 12px;border-radius:0 10px 10px 0}
 .fl.bad input,.fl.bad select,.fl.bad textarea{border-bottom-color:var(--brand)}
 .fl.bad label{color:var(--brand)}
@@ -628,6 +629,7 @@ footer .logo img{height:54px}
             <div class="fl"><select id="f-svc" required><option value=""></option><option>SEO</option><option>Social Media Marketing</option><option>Google / Meta Ads</option><option>Content Marketing</option><option>Email Marketing</option><option>Website Design</option><option>Web Hosting</option><option>Complete Digital Strategy</option></select><label for="f-svc">Service you need</label></div>
           </div>
           <div class="fl"><textarea id="f-msg" placeholder=" "></textarea><label for="f-msg">Tell us about your goals</label></div>
+          <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" tabindex="-1" autocomplete="off"></div>
           <p class="ferr" id="ferr" role="alert" hidden></p>
           <button class="btn btn-primary sendbtn" type="submit" id="sendbtn">Send Message <span>→</span></button>
         </form>
@@ -705,7 +707,7 @@ filters('#toolTabs','.tool');
 // contact: copy chips
 function flash(b,t){const o=b.dataset.label||b.textContent;b.dataset.label=o;b.textContent=t;b.classList.add('ok');setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},1600)}
 $$('[data-copy]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copy).then(()=>flash(b,'Copied'),()=>flash(b,'Select & copy')));
-// contact: validate inline (no browser pop-ups), then send by email through FormSubmit to info@dineshpanjiyar.com.np
+// contact: validate inline (no browser pop-ups), then send to info@dineshpanjiyar.com.np through the site's own mail function (/api/contact), with FormSubmit as a backup
 const hints={'f-name':'Please enter your name.','f-email':'Please enter a valid email address.','f-svc':'Please choose the service you need.'};
 function clearBad(fl){fl.classList.remove('bad');const h=fl.querySelector('.fhint');if(h)h.outerHTML=''}
 $$('#cform .fl').forEach(fl=>{fl.addEventListener('input',()=>clearBad(fl));fl.addEventListener('change',()=>clearBad(fl))});
@@ -717,12 +719,19 @@ $('#cform').onsubmit=async e=>{e.preventDefault();const f=e.target;
   const v=id=>$('#'+id).value.trim(),btn=$('#sendbtn'),err=$('#ferr');
   err.hidden=true;btn.classList.add('busy');
   const data={name:v('f-name'),email:v('f-email'),business:v('f-biz')||'-',service:v('f-svc'),message:v('f-msg')||'-',_subject:'Website enquiry: '+v('f-svc'),_replyto:v('f-email'),_template:'table',_captcha:'false'};
+  const post=async(url,body,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+    try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body),signal:c.signal});
+      return {status:r.status,ok:r.ok,d:await r.json().catch(()=>({}))}}
+    catch(x){return {status:0,ok:false,d:{}}}finally{clearTimeout(t)}};
   try{
-    const r=await fetch('https://formsubmit.co/ajax/info@dineshpanjiyar.com.np',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify(data)});
-    const d=await r.json().catch(()=>({}));
-    if(!r.ok||String(d.success)==='false')throw d.message||0;
-    f.reset();$('#cbox').classList.add('sent');
+    // 1) the site's own mail server (Vercel function → info@ mailbox)
+    let r=await post('/api/contact',{...data,_honey:v('f-hp')},25000);
+    if(r.ok&&String(r.d.success)==='true'){f.reset();$('#cbox').classList.add('sent');return}
+    if(r.status===400&&r.d.message)throw r.d.message;
+    // 2) backup: FormSubmit
+    r=await post('https://formsubmit.co/ajax/info@dineshpanjiyar.com.np',data,30000);
+    if(r.ok&&String(r.d.success)!=='false'){f.reset();$('#cbox').classList.add('sent');return}
+    throw 0;
   }catch(m){err.textContent=typeof m==='string'&&m?m:FAIL;err.hidden=false}
   finally{btn.classList.remove('busy')}};
 $('#editMsg').onclick=()=>$('#cbox').classList.remove('sent');

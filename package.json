@@ -1,0 +1,9 @@
+{
+  "name": "digital-dinesh-website",
+  "private": true,
+  "description": "Digital Dinesh one-page website with a Vercel function for the contact form",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}
